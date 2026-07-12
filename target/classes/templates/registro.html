@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Óptica Vázquez - Registro</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #f0f4f8;
+            margin: 0;
+        }
+
+        .registro-box {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .registro-box h2 {
+            text-align: center;
+            color: #003366;
+            margin-bottom: 30px;
+        }
+
+        .registro-box .logo {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #003366;
+            margin-bottom: 20px;
+        }
+
+        .registro-box .logo span {
+            color: #ffc107;
+        }
+
+        .registro-box .campo {
+            margin-bottom: 15px;
+        }
+
+        .registro-box .campo label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .registro-box .campo input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .registro-box .btn {
+            width: 100%;
+            padding: 12px;
+            background: #003366;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .registro-box .btn:hover {
+            background: #00509e;
+        }
+
+        .registro-box .error,
+        .registro-box .mensaje {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .error {
+            color: #dc3545;
+        }
+
+        .mensaje {
+            color: #28a745;
+        }
+
+        .registro-box .footer {
+            margin-top: 20px;
+            text-align: center;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        .registro-box .login-link {
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="registro-box">
+        <div class="logo">Óptica <span>Vázquez</span></div>
+        <h2>Registro de cliente</h2>
+
+        <div th:if="${error}" class="error"><i class="fas fa-exclamation-circle"></i> <span th:text="${error}"></span>
+        </div>
+        <div th:if="${mensaje}" class="mensaje"><i class="fas fa-check-circle"></i> <span th:text="${mensaje}"></span>
+        </div>
+
+        <form th:action="@{/registro}" method="post">
+            <div class="campo">
+                <label>Usuario</label>
+                <input type="text" name="username" required>
+            </div>
+            <div class="campo">
+                <label>Contraseña</label>
+                <input type="password" name="password" required>
+            </div>
+            <div class="campo">
+                <label>Nombre completo</label>
+                <input type="text" name="nombre">
+            </div>
+            <div class="campo">
+                <label>Email</label>
+                <input type="email" name="email" required>
+            </div>
+            <div class="campo">
+                <label>Teléfono</label>
+                <input type="text" name="telefono">
+            </div>
+            <button type="submit">Registrarse</button>
+        </form>
+
+        <div class="login-link">¿Ya tienes cuenta? <a href="/login">Inicia sesión</a></div>
+        <div class="footer">© 2026 Óptica Vázquez. Todos los derechos reservados.</div>
+    </div>
+</body>
+
+</html>

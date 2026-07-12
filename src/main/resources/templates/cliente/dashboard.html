@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Cliente - Óptica Vázquez</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="logo">Óptica <span>Vázquez</span></div>
+        <nav>
+            <ul>
+                <li><a href="/cliente/dashboard" class="active"><i class="fas fa-home"></i> Inicio</a></li>
+                <li><a href="/cliente/nueva-cita"><i class="fas fa-calendar-plus"></i> Agendar cita</a></li>
+                <li><a href="/cliente/citas"><i class="fas fa-list"></i> Mis citas</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <div class="main-content">
+        <header class="header">
+            <h1>Mi panel</h1>
+            <div class="user-info">
+                <span th:text="${username}"></span>
+                <i class="fas fa-user-circle" style="font-size:2rem; color:#003366;"></i>
+                <a href="/logout" class="btn btn-outline btn-sm">Cerrar sesión</a>
+            </div>
+        </header>
+
+        <div style="background:white; padding:20px; border-radius:12px; margin-bottom:30px;">
+            <h2>Bienvenido, <span th:text="${username}"></span></h2>
+            <p>Aquí puedes agendar y ver tus citas en la óptica.</p>
+        </div>
+
+        <div class="card-grid">
+            <div class="card">
+                <h3>Mis citas</h3>
+                <div class="number" th:text="${misCitas}">0</div>
+                <p class="label">Total agendadas</p>
+            </div>
+        </div>
+
+        <div style="margin-top:30px; display:flex; gap:15px;">
+            <a href="/cliente/nueva-cita" class="btn btn-success"><i class="fas fa-plus"></i> Agendar nueva cita</a>
+            <a href="/cliente/citas" class="btn btn-outline">Ver mis citas</a>
+        </div>
+
+        <footer class="footer">© 2026 Óptica Vázquez</footer>
+    </div>
+</body>
+
+</html>

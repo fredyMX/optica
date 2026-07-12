@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Óptica Vázquez - Consultar pacientes</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="logo">Óptica <span>Vázquez</span></div>
+        <nav>
+            <ul>
+                <li>
+                    <a href="/admin/dashboard"
+                        th:class="${#httpServletRequest.requestURI == '/admin/dashboard' ? 'active' : ''}">
+                        <i class="fas fa-home"></i> Inicio
+                    </a>
+                </li>
+                <li>
+                    <a href="/paciente/nuevo"
+                        th:class="${#httpServletRequest.requestURI.startsWith('/paciente/nuevo') ? 'active' : ''}">
+                        <i class="fas fa-user-plus"></i> Ingresar paciente
+                    </a>
+                </li>
+                <li>
+                    <a href="/paciente/lista"
+                        th:class="${#httpServletRequest.requestURI.startsWith('/paciente/lista') ? 'active' : ''}">
+                        <i class="fas fa-list"></i> Consultar pacientes
+                    </a>
+                </li>
+                <li>
+                    <a href="/admin/citas"
+                        th:class="${#httpServletRequest.requestURI.startsWith('/admin/citas') ? 'active' : ''}">
+                        <i class="fas fa-calendar-check"></i> Gestionar citas
+                    </a>
+                </li>
+                <li>
+                    <a href="/configuracion"
+                        th:class="${#httpServletRequest.requestURI == '/configuracion' ? 'active' : ''}">
+                        <i class="fas fa-cog"></i> Configuración
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Contenido principal -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <h1>Lista de Pacientes</h1>
+            <div class="user-info">
+                <span>Dr. Vázquez</span>
+                <i class="fas fa-user-circle" style="font-size: 2rem; color: #003366;"></i>
+                <a href="/logout" class="btn btn-outline btn-sm" style="margin-left: 10px;">Cerrar sesión</a>
+            </div>
+        </header>
+
+        <div style="display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap;">
+            <a href="/paciente/lista" class="btn btn-outline" th:classappend="${filtroEstado == null ? 'active' : ''}">
+                Todos (<span th:text="${#lists.size(pacientes)}">0</span>)
+            </a>
+            <a href="/paciente/lista?estado=Activo" class="btn btn-success"
+                th:classappend="${filtroEstado == 'Activo' ? 'active' : ''}">
+                Activos (<span th:text="${pacientesActivos}">0</span>)
+            </a>
+            <a href="/paciente/lista?estado=Terminado" class="btn btn-danger"
+                th:classappend="${filtroEstado == 'Terminado' ? 'active' : ''}">
+                Terminados (<span th:text="${pacientesTerminados}">0</span>)
+            </a>
+        </div>
+
+        <!-- Tabla -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Teléfono</th>
+                        <th>Fecha consulta</th>
+                        <th>Estado</th> <!-- Nueva columna -->
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${pacientes}">
+                        <td th:text="${p.id}"></td>
+                        <td th:text="${p.nombre}"></td>
+                        <td th:text="${p.telefono}"></td>
+                        <td th:text="${p.fechaConsulta}"></td>
+                        <td th:text="${p.estado}"></td>
+                        <td>
+                            <a th:href="@{/paciente/editar/{id}(id=${p.id})}" class="btn btn-warning btn-sm">Editar</a>
+                            <a th:href="@{/paciente/eliminar/{id}(id=${p.id})}" class="btn btn-danger btn-sm"
+                                onclick="return confirm('¿Seguro?')">Eliminar</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${pacientes.isEmpty()}">
+                        <td colspan="6" class="empty-message">No hay pacientes registrados.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <!-- Botones de acción -->
+        <div style="display: flex; gap: 15px; margin-top: 25px; flex-wrap: wrap;">
+            <a href="/" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Volver al inicio</a>
+            <a href="/paciente/nuevo" class="btn btn-success"><i class="fas fa-plus"></i> Nuevo paciente</a>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            © 2026 Óptica Vázquez. Todos los derechos reservados.
+        </footer>
+    </div>
+</body>
+
+</html>

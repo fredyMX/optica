@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Óptica Vázquez - Formulario paciente</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="logo">Óptica <span>Vázquez</span></div>
+        <nav>
+            <ul>
+                <li>
+                    <a href="/admin/dashboard"
+                        th:class="${#httpServletRequest.requestURI == '/admin/dashboard' ? 'active' : ''}">
+                        <i class="fas fa-home"></i> Inicio
+                    </a>
+                </li>
+                <li>
+                    <a href="/paciente/nuevo"
+                        th:class="${#httpServletRequest.requestURI.startsWith('/paciente/nuevo') ? 'active' : ''}">
+                        <i class="fas fa-user-plus"></i> Ingresar paciente
+                    </a>
+                </li>
+                <li>
+                    <a href="/paciente/lista"
+                        th:class="${#httpServletRequest.requestURI.startsWith('/paciente/lista') ? 'active' : ''}">
+                        <i class="fas fa-list"></i> Consultar pacientes
+                    </a>
+                </li>
+                <li>
+                    <a href="/admin/citas"
+                        th:class="${#httpServletRequest.requestURI.startsWith('/admin/citas') ? 'active' : ''}">
+                        <i class="fas fa-calendar-check"></i> Gestionar citas
+                    </a>
+                </li>
+                <li>
+                    <a href="/configuracion"
+                        th:class="${#httpServletRequest.requestURI == '/configuracion' ? 'active' : ''}">
+                        <i class="fas fa-cog"></i> Configuración
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Contenido principal -->
+    <div class="main-content">
+        <header class="header">
+            <h1>Datos Paciente</h1>
+            <div class="user-info">
+                <span>Dr. Vázquez</span>
+                <i class="fas fa-user-circle" style="font-size: 2rem; color: #003366;"></i>
+                <a href="/logout" class="btn btn-outline btn-sm" style="margin-left: 10px;">Cerrar sesión</a>
+            </div>
+        </header>
+
+        <div class="form-container">
+            <form th:action="${accion == 'nuevo'} ? @{/paciente/guardar} : @{/paciente/editar/{id}(id=${paciente.id})}"
+                th:object="${paciente}" method="post">
+
+                <!-- ===== DATOS PERSONALES ===== -->
+                <fieldset>
+                    <legend>Datos del paciente</legend>
+                    <div class="campo">
+                        <label>Nombre:</label>
+                        <input type="text" th:field="*{nombre}" required>
+                    </div>
+                    <div class="campo">
+                        <label>Teléfono:</label>
+                        <input type="text" th:field="*{telefono}">
+                    </div>
+                    <div class="campo">
+                        <label>Fecha de consulta:</label>
+                        <input type="date" th:field="*{fechaConsulta}">
+                    </div>
+                    <div class="campo">
+                        <label>Hora de consulta:</label>
+                        <input type="time" th:field="*{horaConsulta}" step="60">
+                    </div>
+                    <div class="campo">
+                        <label>Fecha de nacimiento:</label>
+                        <input type="date" th:field="*{fechaNacimiento}">
+                    </div>
+                    <div class="campo">
+                        <label>Motivo principal:</label>
+                        <input type="text" th:field="*{motivoVisita}">
+                    </div>
+                </fieldset>
+
+                <!-- ===== PADECE ===== -->
+                <fieldset>
+                    <legend>Padece</legend>
+                    <div class="check-group">
+                        <label><input type="checkbox" th:field="*{padeceDiabetes}"> Diabetes</label>
+                        <label><input type="checkbox" th:field="*{padecePresion}"> Presión</label>
+                        <label><input type="text" th:field="*{padeceFamiliar}" placeholder="Familiar (texto)"></label>
+                    </div>
+                </fieldset>
+
+                <!-- ===== MOLESTIAS OCULARES ===== -->
+                <fieldset>
+                    <legend>Molestia ocular</legend>
+                    <div class="check-group">
+                        <label><input type="checkbox" th:field="*{molestiaLagrimeo}"> Lagrimeo</label>
+                        <label><input type="checkbox" th:field="*{molestiaArdor}"> Ardor</label>
+                        <label><input type="checkbox" th:field="*{molestiaComezon}"> Comezón</label>
+                        <label><input type="checkbox" th:field="*{molestiaLagana}"> Legaña</label>
+                    </div>
+                </fieldset>
+
+                <!-- ===== MOLESTIA A LA LUZ ===== -->
+                <fieldset>
+                    <legend>Molestia a la luz</legend>
+                    <div class="check-group">
+                        <label><input type="checkbox" th:field="*{molestiaLuzSolar}"> Solar</label>
+                        <label><input type="checkbox" th:field="*{molestiaLuzArtificial}"> Artificial /
+                            Dispositivos</label>
+                    </div>
+                </fieldset>
+
+                <!-- ===== HA USADO ===== -->
+                <fieldset>
+                    <legend>Ha usado</legend>
+                    <div class="check-group">
+                        <label><input type="checkbox" th:field="*{haUsadoAnteojos}"> Anteojos</label>
+                        <label><input type="checkbox" th:field="*{haUsadoLC}"> Lente de contacto</label>
+                    </div>
+                    <div class="campo">
+                        <label>Tipo de L/C:</label>
+                        <input type="text" th:field="*{tipoLC}">
+                    </div>
+                    <div class="campo">
+                        <label>Tiempo de lectura:</label>
+                        <input type="text" th:field="*{tiempoLectura}">
+                    </div>
+                </fieldset>
+
+                <!-- ===== AGUDEZA VISUAL LEJOS ===== -->
+                <fieldset>
+                    <legend>Agudeza visual (LEJOS)</legend>
+                    <div class="subgrupo">
+                        <span>CC</span>
+                        <label>OD: <input type="text" th:field="*{agudezaLejosCC_OD}" placeholder="0,0"></label>
+                        <label>OI: <input type="text" th:field="*{agudezaLejosCC_OI}" placeholder="0,1"></label>
+                        <label>A: <input type="text" th:field="*{agudezaLejosCC_OD}" placeholder="A0,0"></label>
+                    </div>
+                    <div class="subgrupo">
+                        <span>S.C</span>
+                        <label>OD: <input type="text" th:field="*{agudezaLejosSC_OD}" placeholder="0,0"></label>
+                        <label>OI: <input type="text" th:field="*{agudezaLejosSC_OI}" placeholder="0,1"></label>
+                        <label>A: <input type="text" th:field="*{agudezaLejosSC_OD}" placeholder="A0,0"></label>
+                    </div>
+                </fieldset>
+
+                <!-- ===== AMPLITUD DE ACOMODACIÓN ===== -->
+                <fieldset>
+                    <legend>Amplitud de acomodación (Edad a la que corresponde)</legend>
+                    <div class="subgrupo">
+                        <label>OD: <input type="text" th:field="*{amplitudAcomodacion_OD}" placeholder="0,0"></label>
+                        <label>OI: <input type="text" th:field="*{amplitudAcomodacion_OI}" placeholder="0,1"></label>
+                        <label>A: <input type="text" th:field="*{amplitudAcomodacion_OD}" placeholder="A0,0"></label>
+                    </div>
+                </fieldset>
+
+                <!-- ===== COVER TEST ===== -->
+                <fieldset>
+                    <legend>Cover Test</legend>
+                    <div class="campo">
+                        <label>Lejos:</label>
+                        <input type="text" th:field="*{coverTestLejos}">
+                    </div>
+                    <div class="campo">
+                        <label>Cerca:</label>
+                        <input type="text" th:field="*{coverTestCerca}">
+                    </div>
+                </fieldset>
+
+                <!-- ===== VISIÓN DE COLORES ===== -->
+                <fieldset>
+                    <legend>Visión de colores</legend>
+                    <div class="campo">
+                        <input type="text" th:field="*{visionColores}" placeholder="Resultado">
+                    </div>
+                </fieldset>
+
+                <!-- ===== EXPLORACIÓN DE EXTERNOS ===== -->
+                <fieldset>
+                    <legend>Exploración de externos</legend>
+                    <div class="campo">
+                        <label>Párpados:</label>
+                        <input type="text" th:field="*{exploracionParpados}">
+                    </div>
+                    <div class="campo">
+                        <label>Pestañas:</label>
+                        <input type="text" th:field="*{exploracionPestanas}">
+                    </div>
+                    <div class="campo">
+                        <label>Conjuntiva:</label>
+                        <input type="text" th:field="*{exploracionConjuntiva}">
+                    </div>
+                    <div class="campo">
+                        <label>Esclera:</label>
+                        <input type="text" th:field="*{exploracionEsclera}">
+                    </div>
+                    <div class="campo">
+                        <label>Córnea:</label>
+                        <input type="text" th:field="*{exploracionCornea}">
+                    </div>
+                    <div class="campo">
+                        <label>P.P.C:</label>
+                        <input type="text" th:field="*{exploracionPPC}">
+                    </div>
+                    <div class="campo">
+                        <label>Motilidad:</label>
+                        <input type="text" th:field="*{exploracionMotilidad}">
+                    </div>
+                    <div class="campo">
+                        <label>Pupilas:</label>
+                        <input type="text" th:field="*{exploracionPupilas}">
+                    </div>
+                    <div class="campo">
+                        <label>Campos visuales:</label>
+                        <input type="text" th:field="*{exploracionCamposVisuales}">
+                    </div>
+                </fieldset>
+
+                <!-- ===== GRADUACIÓN ANTERIOR ===== -->
+                <fieldset>
+                    <legend>Graduación anterior</legend>
+                    <div class="campo">
+                        <label>OD:</label>
+                        <input type="text" th:field="*{graduacionAnteriorOD}" placeholder="Ej: 53 20 140">
+                    </div>
+                    <div class="campo">
+                        <label>OI:</label>
+                        <input type="text" th:field="*{graduacionAnteriorOI}">
+                    </div>
+                    <div class="campo">
+                        <label>ADD:</label>
+                        <input type="text" th:field="*{add}">
+                    </div>
+                </fieldset>
+
+                <!-- ===== GRADUACIÓN EN LENTE DE CONTACTO ===== -->
+                <fieldset>
+                    <legend>Graduación en Lente de Contacto</legend>
+                    <div class="subgrupo">
+                        <span>OD</span>
+                        <label>CR: <input type="text" th:field="*{graduacionLC_OD_CR}"></label>
+                        <label>Diám.: <input type="text" th:field="*{graduacionLC_OD_Diam}"></label>
+                        <label>Rx: <input type="text" th:field="*{graduacionLC_OD_Rx}"></label>
+                    </div>
+                    <div class="subgrupo">
+                        <span>OI</span>
+                        <label>CR: <input type="text" th:field="*{graduacionLC_OI_CR}"></label>
+                        <label>Diám.: <input type="text" th:field="*{graduacionLC_OI_Diam}"></label>
+                        <label>Rx: <input type="text" th:field="*{graduacionLC_OI_Rx}"></label>
+                    </div>
+                    <div class="campo">
+                        <label>Tipo de lente:</label>
+                        <input type="text" th:field="*{tipoLente}">
+                    </div>
+                </fieldset>
+
+                <!-- ===== CON ESTENOPEICO ===== -->
+                <fieldset>
+                    <legend>Con estenopeico</legend>
+                    <div class="subgrupo">
+                        <label>OD: <input type="text" th:field="*{estenopeico_OD}" placeholder="0,0"></label>
+                        <label>OI: <input type="text" th:field="*{estenopeico_OI}" placeholder="0,1"></label>
+                    </div>
+                </fieldset>
+
+                <!-- ===== CAMPOS ADICIONALES ===== -->
+                <fieldset>
+                    <legend>Datos adicionales (óptica)</legend>
+                    <div class="campo">
+                        <label>PRADA:</label>
+                        <input type="text" th:field="*{prada}">
+                    </div>
+                    <div class="campo">
+                        <label>PRADA OSV CB:</label>
+                        <input type="text" th:field="*{pradaOSVCB}">
+                    </div>
+                    <div class="campo">
+                        <label>D.L.P.:</label>
+                        <input type="text" th:field="*{dlp}">
+                    </div>
+                    <div class="campo">
+                        <label>PROGRESIVO:</label>
+                        <input type="text" th:field="*{progresivo}">
+                    </div>
+                    <div class="campo">
+                        <label>BIB-VENTE:</label>
+                        <input type="text" th:field="*{bibVente}">
+                    </div>
+                    <div class="campo">
+                        <label>ALC 1700:</label>
+                        <input type="text" th:field="*{alc1700}">
+                    </div>
+                    <div class="campo">
+                        <label>R2 1000:</label>
+                        <input type="text" th:field="*{r21000}">
+                    </div>
+                </fieldset>
+
+                <!-- ===== CERTIFICADO ===== -->
+                <fieldset>
+                    <legend>Certificado</legend>
+                    <div class="campo">
+                        <label>Certificado de competencia:</label>
+                        <input type="text" th:field="*{certificadoCompetencia}">
+                    </div>
+                    <div class="campo">
+                        <label>Folio CONOCER:</label>
+                        <input type="text" th:field="*{folioConocer}">
+                    </div>
+                    <div class="campo">
+                        <label>Firma:</label>
+                        <input type="text" th:field="*{firma}">
+                    </div>
+                </fieldset>
+
+                <legend>Estado del paciente</legend>
+                <div class="campo">
+                    <label>Estado:</label>
+                    <select th:field="*{estado}">
+                        <option value="Activo">Activo</option>
+                        <option value="Terminado">Terminado</option>
+                    </select>
+                </div>
+
+                <!-- ===== BOTONES ===== -->
+                <div class="acciones">
+                    <button type="submit" class="btn"
+                        th:text="${accion == 'nuevo'} ? 'Guardar' : 'Actualizar'"></button>
+                    <a href="/paciente/lista" class="btn btn-outline">Cancelar</a>
+                </div>
+            </form>
+        </div>
+
+        <footer class="footer">
+            © 2026 Óptica Vázquez. Todos los derechos reservados.
+        </footer>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Citas</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="logo">Óptica <span>Vázquez</span></div>
+        <nav>
+            <ul>
+                <li><a href="/admin/dashboard"><i class="fas fa-home"></i> Inicio</a></li>
+                <li><a href="/paciente/nuevo"><i class="fas fa-user-plus"></i> Ingresar paciente</a></li>
+                <li><a href="/paciente/lista"><i class="fas fa-list"></i> Consultar pacientes</a></li>
+                <li>
+                    <a href="/admin/citas" class="active"><i class="fas fa-calendar-check"></i> Gestionar citas</a>
+                </li>
+                <li><a href="/configuracion"><i class="fas fa-cog"></i> Configuración</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <div class="main-content">
+        <header class="header">
+            <h1>Gestionar citas</h1>
+            <div class="user-info">
+                <span>Dr. Vázquez</span>
+                <i class="fas fa-user-circle" style="font-size:2rem; color:#003366;"></i>
+                <a href="/logout" class="btn btn-outline btn-sm">Cerrar sesión</a>
+            </div>
+        </header>
+
+        <div th:if="${mensaje}" class="alert alert-success"
+            style="background:#d4edda; color:#155724; padding:12px; border-radius:6px; margin-bottom:20px;">
+            <i class="fas fa-check-circle"></i> <span th:text="${mensaje}"></span>
+        </div>
+
+        <div style="display:flex; gap:15px; margin-bottom:20px; flex-wrap:wrap;">
+            <a href="/admin/citas" class="btn btn-outline">Todas</a>
+            <a href="/admin/citas?estado=PENDIENTE" class="btn btn-warning">Pendientes</a>
+            <a href="/admin/citas?estado=CONFIRMADA" class="btn btn-success">Confirmadas</a>
+            <a href="/admin/citas?estado=RECHAZADA" class="btn btn-danger">Rechazadas</a>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Paciente</th>
+                        <th>Teléfono</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Motivo</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="c : ${citas}">
+                        <td th:text="${c.nombrePaciente}"></td>
+                        <td th:text="${c.telefono}"></td>
+                        <td th:text="${c.fecha}"></td>
+                        <td th:text="${c.hora}"></td>
+                        <td th:text="${c.motivo}"></td>
+                        <td th:text="${c.estado}"></td>
+                        <td>
+                            <form th:action="@{/admin/cita/cambiar-estado/{id}(id=${c.id})}" method="post"
+                                style="display:inline;">
+                                <input type="hidden" name="nuevoEstado" value="CONFIRMADA">
+                                <button type="submit" class="btn btn-success btn-sm">Confirmar</button>
+                            </form>
+                            <form th:action="@{/admin/cita/cambiar-estado/{id}(id=${c.id})}" method="post"
+                                style="display:inline;">
+                                <input type="hidden" name="nuevoEstado" value="RECHAZADA">
+                                <button type="submit" class="btn btn-danger btn-sm">Rechazar</button>
+                            </form>
+                        </td>
+                    </tr>
+                    <tr th:if="${citas.isEmpty()}">
+                        <td colspan="7" class="empty-message">No hay citas</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <footer class="footer">© 2026 Óptica Vázquez</footer>
+    </div>
+</body>
+
+</html>

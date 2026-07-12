@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Óptica Vázquez - Configuración</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="logo">Óptica <span>Vázquez</span></div>
+        <nav>
+            <ul>
+                <li>
+                    <a href="/admin/dashboard"
+                        th:class="${#httpServletRequest.requestURI == '/admin/dashboard' ? 'active' : ''}">
+                        <i class="fas fa-home"></i> Inicio
+                    </a>
+                </li>
+                <li>
+                    <a href="/paciente/nuevo"
+                        th:class="${#httpServletRequest.requestURI.startsWith('/paciente/nuevo') ? 'active' : ''}">
+                        <i class="fas fa-user-plus"></i> Ingresar paciente
+                    </a>
+                </li>
+                <li>
+                    <a href="/paciente/lista"
+                        th:class="${#httpServletRequest.requestURI.startsWith('/paciente/lista') ? 'active' : ''}">
+                        <i class="fas fa-list"></i> Consultar pacientes
+                    </a>
+                </li>
+                <li>
+                    <a href="/admin/citas"
+                        th:class="${#httpServletRequest.requestURI.startsWith('/admin/citas') ? 'active' : ''}">
+                        <i class="fas fa-calendar-check"></i> Gestionar citas
+                    </a>
+                </li>
+                <li>
+                    <a href="/configuracion"
+                        th:class="${#httpServletRequest.requestURI == '/configuracion' ? 'active' : ''}">
+                        <i class="fas fa-cog"></i> Configuración
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Contenido principal -->
+    <div class="main-content">
+        <header class="header">
+            <h1>Configuración</h1>
+            <div class="user-info">
+                <span>Dr. Vázquez</span>
+                <i class="fas fa-user-circle" style="font-size: 2rem; color: #003366;"></i>
+                <a href="/logout" class="btn btn-outline btn-sm" style="margin-left: 10px;">Cerrar sesión</a>
+            </div>
+        </header>
+
+        <!-- Mensajes -->
+        <div th:if="${mensaje}" class="alert alert-success"
+            style="background: #d4edda; color: #155724; padding: 12px; border-radius: 6px; margin-bottom: 20px;">
+            <i class="fas fa-check-circle"></i> <span th:text="${mensaje}"></span>
+        </div>
+        <div th:if="${error}" class="alert alert-danger"
+            style="background: #f8d7da; color: #721c24; padding: 12px; border-radius: 6px; margin-bottom: 20px;">
+            <i class="fas fa-exclamation-circle"></i> <span th:text="${error}"></span>
+        </div>
+
+        <div class="form-container">
+            <h2 style="color: #003366;">Datos de la clínica</h2>
+            <form th:action="@{/configuracion/guardar}" th:object="${configuracion}" method="post">
+                <div class="campo">
+                    <label>Nombre de la clínica:</label>
+                    <input type="text" th:field="*{nombreClinica}">
+                </div>
+                <div class="campo">
+                    <label>Dirección:</label>
+                    <input type="text" th:field="*{direccion}">
+                </div>
+                <div class="campo">
+                    <label>Teléfono:</label>
+                    <input type="text" th:field="*{telefono}">
+                </div>
+                <div class="campo">
+                    <label>Email:</label>
+                    <input type="email" th:field="*{email}">
+                </div>
+                <div class="campo">
+                    <label>Horario:</label>
+                    <input type="text" th:field="*{horario}">
+                </div>
+                <button type="submit" class="btn">Guardar configuración</button>
+            </form>
+
+            <hr style="margin: 40px 0; border-color: #dee2e6;">
+
+            <h2 style="color: #003366;">Cambiar contraseña</h2>
+            <form th:action="@{/configuracion/cambiar-password}" method="post">
+                <div class="campo">
+                    <label>Nueva contraseña:</label>
+                    <input type="password" name="newPassword" required>
+                </div>
+                <div class="campo">
+                    <label>Confirmar contraseña:</label>
+                    <input type="password" name="confirmPassword" required>
+                </div>
+                <button type="submit" class="btn">Cambiar contraseña</button>
+            </form>
+        </div>
+
+        <footer class="footer">
+            © 2026 Óptica Vázquez. Todos los derechos reservados.
+        </footer>
+    </div>
+</body>
+
+</html>

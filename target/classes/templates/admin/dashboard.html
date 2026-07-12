@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Óptica Vázquez</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+    <!-- Sidebar Admin -->
+    <aside class="sidebar">
+        <div class="logo">Óptica <span>Vázquez</span></div>
+        <nav>
+            <ul>
+                <li>
+                    <a href="/admin/dashboard"
+                        th:class="${#httpServletRequest.requestURI == '/admin/dashboard' ? 'active' : ''}">
+                        <i class="fas fa-home"></i> Inicio
+                    </a>
+                </li>
+                <li>
+                    <a href="/paciente/nuevo"
+                        th:class="${#httpServletRequest.requestURI.startsWith('/paciente/nuevo') ? 'active' : ''}">
+                        <i class="fas fa-user-plus"></i> Ingresar paciente
+                    </a>
+                </li>
+                <li>
+                    <a href="/paciente/lista"
+                        th:class="${#httpServletRequest.requestURI.startsWith('/paciente/lista') ? 'active' : ''}">
+                        <i class="fas fa-list"></i> Consultar pacientes
+                    </a>
+                </li>
+                <li>
+                    <a href="/admin/citas"
+                        th:class="${#httpServletRequest.requestURI.startsWith('/admin/citas') ? 'active' : ''}">
+                        <i class="fas fa-calendar-check"></i> Gestionar citas
+                    </a>
+                </li>
+                <li>
+                    <a href="/configuracion"
+                        th:class="${#httpServletRequest.requestURI == '/configuracion' ? 'active' : ''}">
+                        <i class="fas fa-cog"></i> Configuración
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Contenido principal -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <h1>Inicio</h1>
+            <div class="user-info">
+                <span th:text="'Dr. ' + ${username}"></span>
+                <i class="fas fa-user-circle" style="font-size:2rem; color:#003366;"></i>
+                <a href="/logout" class="btn btn-outline btn-sm">Cerrar sesión</a>
+            </div>
+        </header>
+
+        <!-- Bienvenida -->
+        <section
+            style="background: white; padding: 25px 30px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 30px;">
+            <h2 style="color: #003366;">Bienvenido, Dr. <span th:text="${username}"></span></h2>
+            <p style="color: #555; font-size: 1.1rem;">Gestiona la información de tus pacientes de forma rápida y
+                segura.</p>
+        </section>
+
+        <!-- Acciones rápidas (del index.html) -->
+        <h3 style="color: #003366; margin-top: 30px;">Acciones rápidas</h3>
+        <div class="card-grid">
+            <a href="/paciente/nuevo" style="text-decoration: none; display: block;">
+                <div class="card">
+                    <i class="fas fa-user-plus" style="font-size: 2.5rem; color: #003366; margin-bottom: 10px;"></i>
+                    <h3>Ingresar datos del paciente</h3>
+                    <p class="label">Registrar un nuevo paciente</p>
+                </div>
+            </a>
+            <a href="/paciente/lista" style="text-decoration: none; display: block;">
+                <div class="card">
+                    <i class="fas fa-list" style="font-size: 2.5rem; color: #003366; margin-bottom: 10px;"></i>
+                    <h3>Consultar pacientes</h3>
+                    <p class="label">Ver y gestionar pacientes</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- Resumen general (fusionado) -->
+        <h3 style="color: #003366; margin-top: 30px;">Resumen general</h3>
+        <div class="card-grid">
+            <div class="card">
+                <h3>Administrador</h3>
+                <div class="number" th:text="${username}"></div>
+                <p class="label">Rol</p>
+            </div>
+            <div class="card">
+                <h3>Pacientes registrados</h3>
+                <div class="number" th:text="${totalPacientes}">0</div>
+                <p class="label">Total</p>
+            </div>
+            <div class="card">
+                <h3>Citas pendientes</h3>
+                <div class="number" th:text="${citasPendientes}">0</div>
+                <p class="label">Por confirmar</p>
+            </div>
+            <div class="card" onclick="abrirModal()" style="cursor: pointer;">
+                <h3>Consultas hoy</h3>
+                <div class="number" th:text="${consultasHoy}">0</div>
+                <p class="label">Pacientes atendidos hoy</p>
+            </div>
+        </div>
+
+        <!-- Botones de acción adicionales del dashboard -->
+        <div style="margin-top: 30px; display: flex; gap: 15px; flex-wrap: wrap;">
+            <a href="/admin/citas" class="btn"><i class="fas fa-calendar-check"></i> Ver todas las citas</a>
+            <a href="/paciente/nuevo" class="btn btn-success"><i class="fas fa-plus"></i> Nuevo paciente</a>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            © 2026 Óptica Vázquez. Todos los derechos reservados.
+        </footer>
+    </div>
+
+    <!-- ==================== MODAL ==================== -->
+    <div id="modalConsultas" class="modal-overlay">
+        <div class="modal-content">
+            <span class="modal-close" onclick="cerrarModal()">&times;</span>
+            <h2>Consultas de hoy</h2>
+
+            <!-- Botón para generar PDF -->
+            <div style="text-align: right; margin-bottom: 15px;">
+                <a href="/paciente/pdf-consultas-hoy" target="_blank" class="btn" style="background: #dc3545;">
+                    <i class="fas fa-file-pdf"></i> Generar PDF
+                </a>
+            </div>
+
+            <!-- Mensaje si no hay pacientes -->
+            <p th:if="${pacientesHoy.isEmpty()}">No hay pacientes registrados hoy.</p>
+
+            <!-- Tabla de pacientes -->
+            <table class="modal-table" th:if="${!pacientesHoy.isEmpty()}">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Teléfono</th>
+                        <th>Hora</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${pacientesHoy}">
+                        <td th:text="${p.nombre}"></td>
+                        <td th:text="${p.telefono}"></td>
+                        <td th:text="${p.horaConsulta != null ? p.horaConsulta : '—'}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script>
+        function abrirModal() {
+            document.getElementById('modalConsultas').classList.add('active');
+        }
+        function cerrarModal() {
+            document.getElementById('modalConsultas').classList.remove('active');
+        }
+        // Cerrar al hacer clic fuera del contenido
+        document.getElementById('modalConsultas').addEventListener('click', function (e) {
+            if (e.target === this) cerrarModal();
+        });
+    </script>
+</body>
+
+</html>

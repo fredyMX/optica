@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mis citas</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+    <aside class="sidebar">
+        <div class="logo">Óptica <span>Vázquez</span></div>
+        <nav>
+            <ul>
+                <li><a href="/cliente/dashboard"><i class="fas fa-home"></i> Inicio</a></li>
+                <li><a href="/cliente/nueva-cita"><i class="fas fa-calendar-plus"></i> Agendar cita</a></li>
+                <li><a href="/cliente/citas" class="active"><i class="fas fa-list"></i> Mis citas</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <div class="main-content">
+        <header class="header">
+            <h1>Mis citas</h1>
+            <div class="user-info">
+                <span th:text="${username}"></span>
+                <i class="fas fa-user-circle" style="font-size:2rem; color:#003366;"></i>
+                <a href="/logout" class="btn btn-outline btn-sm">Cerrar sesión</a>
+            </div>
+        </header>
+
+        <div th:if="${mensaje}" class="alert alert-success"
+            style="background:#d4edda; color:#155724; padding:12px; border-radius:6px; margin-bottom:20px;">
+            <i class="fas fa-check-circle"></i> <span th:text="${mensaje}"></span>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Paciente</th>
+                        <th>Teléfono</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Motivo</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="c : ${citas}">
+                        <td th:text="${c.nombrePaciente}"></td>
+                        <td th:text="${c.telefono}"></td>
+                        <td th:text="${#temporals.format(c.fecha, 'dd/MM/yyyy')}"></td>
+                        <td th:text="${#temporals.format(c.hora, 'HH:mm')}"></td>
+                        <td th:text="${c.motivo}"></td>
+                        <td th:text="${c.estado != null ? c.estado.name() : 'PENDIENTE'}"></td>
+                    </tr>
+                    <tr th:if="${citas.isEmpty()}">
+                        <td colspan="6" class="empty-message">No tienes citas agendadas.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div th:if="${error}" class="alert alert-danger"
+            style="background:#f8d7da; color:#721c24; padding:12px; border-radius:6px;">
+            <i class="fas fa-exclamation-circle"></i> <span th:text="${error}"></span>
+        </div>
+
+        <div style="margin-top:20px;">
+            <a href="/cliente/nueva-cita" class="btn btn-success">Agendar nueva cita</a>
+        </div>
+
+        <footer class="footer">© 2026 Óptica Vázquez</footer>
+    </div>
+</body>
+
+</html>
